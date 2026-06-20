@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Digit Ink</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app" aria-label="Digit recognizer">
+      <section class="workspace" aria-label="Рабочая область рисования">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Digit Ink</p>
+            <h1>Распознавание цифр</h1>
+          </div>
+          <div class="status" id="modelStatus" aria-live="polite">загрузка модели</div>
+        </header>
+
+        <div class="tool-grid">
+          <section class="draw-zone" aria-label="Холст">
+            <div class="canvas-frame">
+              <canvas
+                id="drawCanvas"
+                width="300"
+                height="300"
+                aria-label="Поле рисования 300 на 300 пикселей"
+              ></canvas>
+              <div class="corner-mark tl"></div>
+              <div class="corner-mark tr"></div>
+              <div class="corner-mark bl"></div>
+              <div class="corner-mark br"></div>
+            </div>
+
+            <div class="toolbar" aria-label="Инструменты рисования">
+              <div class="segmented" role="group" aria-label="Режим">
+                <button class="tool-button active" id="drawMode" type="button" title="Кисть">Кисть</button>
+                <button class="tool-button" id="eraseMode" type="button" title="Ластик">Ластик</button>
+              </div>
+
+              <label class="range-control" for="brushSize">
+                <span>Размер</span>
+                <input id="brushSize" type="range" min="10" max="42" value="24" />
+              </label>
+
+              <button class="icon-button" id="undoButton" type="button" title="Отменить">Назад</button>
+              <button class="icon-button danger" id="clearButton" type="button" title="Очистить">Стереть</button>
+            </div>
+          </section>
+
+          <aside class="results" aria-label="Предсказание">
+            <div class="answer-block">
+              <p class="label">Ответ</p>
+              <div class="answer" id="answer">?</div>
+              <div class="confidence" id="confidence">0%</div>
+            </div>
+
+            <div class="preview-block">
+              <p class="label">28x28</p>
+              <canvas id="previewCanvas" width="84" height="84" aria-label="Нормализованный ввод"></canvas>
+            </div>
+
+            <div class="bars" id="bars" aria-label="Digit probabilities"></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script src="./model.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
